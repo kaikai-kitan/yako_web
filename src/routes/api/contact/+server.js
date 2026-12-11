@@ -98,7 +98,7 @@ export async function POST({ request }) {
 							</div>
 							<p style="margin-top:20px;font-size:0.85rem;color:#7a6f67">
 								微小夜行電灯<br />
-								<a href="https://yako-web.vercel.app" style="color:#d56d04">yako-web.vercel.app</a>
+								<a href="https://delta-yako.com" style="color:#d56d04">delta-yako.com</a>
 							</p>
 						</div>
 					</div>
