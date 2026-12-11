@@ -19,6 +19,7 @@
         <div class="pf-col pf-col-cta">
             <h3 class="pf-heading">屋台出店者様へ</h3>
             <ul class="pf-list">
+                <li><a href="{base}/guide">ご利用の流れと料金</a></li>
                 <li><a href="{base}/store-setup">公式ストア開設の手順</a></li>
                 <li><a href="{base}/yatakari" target="_blank" rel="noopener noreferrer">YATAKARI 出退店管理</a></li>
                 <li><a href="{base}/space-apply">場所を貸したい方へ</a></li>

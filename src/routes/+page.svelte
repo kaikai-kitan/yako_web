@@ -343,6 +343,7 @@
 	</div>
 
 	<div class="works-cta-wrap">
+		<a href="{base}/guide" class="works-link">ご利用の流れと料金 →</a>
 		<a href="{base}/company" class="works-link">会社概要を見る →</a>
 		<a href="{base}/yatakari" class="works-cta" target="_blank" rel="noopener">マップで予約する →</a>
 	</div>
