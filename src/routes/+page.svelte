@@ -264,7 +264,7 @@
 {#if scheduleLoaded}
 <section class="schedule-section">
 	<div class="section-header">
-		<StallUnfold />
+		<StallUnfold hasEvents={scheduleEvents.length > 0} />
 		<h2 class="section-title">出店スケジュール</h2>
 		<p class="section-desc">次の出店予定</p>
 	</div>

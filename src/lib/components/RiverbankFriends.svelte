@@ -56,7 +56,8 @@
 		max-width: 960px; /* 下の写真の並びと端をそろえる */
 		margin: 4px auto 16px;
 		box-sizing: border-box;
-		overflow: hidden; /* オオサンショウウオが土手の下から出てくる */
+		/* 下の端だけ切る(オオサンショウウオが土手の下から出てくる)。上ははみ出してよい */
+		clip-path: inset(-200px -40px 0 -40px);
 	}
 	button {
 		all: unset;

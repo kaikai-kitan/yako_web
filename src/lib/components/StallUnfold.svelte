@@ -6,6 +6,8 @@
 	import { base } from '$app/paths';
 	import { viewProgress } from '$lib/actions/viewProgress.js';
 
+	// 出店予定があるときだけ「営業中」の札を立てる
+	let { hasEvents = false } = $props();
 	let p = $state(0);
 	let lit = $state(true);
 	const seg = (a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -35,13 +37,15 @@
 			style:filter="brightness({lit ? lerp(0.62, 1, light) : 0.62}) saturate({lit ? lerp(0.6, 1, light) : 0.6})"
 		/>
 	</button>
+	{#if hasEvents}
 	<img
 		class="sign"
 		src="{base}/images/assets/sign-eigyochu.webp"
 		alt=""
-		style:opacity={lit ? sign : 0}
+		style:opacity={lit && hasEvents ? sign : 0}
 		style:transform="perspective(300px) rotateY({lerp(90, 0, sign)}deg)"
 	/>
+	{/if}
 </div>
 
 <style>
