@@ -270,6 +270,7 @@
         color: #e8c97a; font-weight: 500;
     }
     .hero-title {
+        color: #fff; /* 全体の見出し色(--ink)に負けないように */
         font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 500;
         letter-spacing: 0.08em; margin: 8px 0 10px;
     }

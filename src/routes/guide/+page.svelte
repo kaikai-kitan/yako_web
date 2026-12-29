@@ -11,14 +11,14 @@
 	const baseHours = BASE_MINUTES / 60;
 
 	const steps = [
-		{ icon: 'label-frame', name: '会員登録', desc: 'メールアドレスでアカウントを作ります' },
+		{ icon: 'woman-stand', name: '会員登録', desc: 'メールアドレスでアカウントを作ります' },
 		{
 			icon: 'town',
 			name: '屋台と場所を選ぶ',
 			desc: `YATAKARI マップで屋台・場所と時間を選びます（${SLOT_MINUTES}分単位）`
 		},
 		{
-			icon: 'card-frame',
+			icon: 'fuji-card',
 			name: 'カードを登録',
 			desc: '予約時はクレジットカードの登録だけで、この時点では請求しません'
 		},
@@ -173,6 +173,7 @@
 		font-weight: 500;
 	}
 	.hero-title {
+		color: #fff; /* 全体の見出し色(--ink)に負けないように */
 		font-size: clamp(1.6rem, 5vw, 2.4rem);
 		font-weight: 500;
 		letter-spacing: 0.08em;
