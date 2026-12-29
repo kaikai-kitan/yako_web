@@ -1,5 +1,6 @@
 <!-- スペース登録ページ（場所提供者用） -->
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { base } from '$app/paths';
@@ -124,7 +125,7 @@
 		<!-- 地図ピン設定 -->
 		<div class="map-section">
 			<p class="map-instruction">
-				📍 地図をタップして場所を指定してください
+				地図をタップして場所を指定してください
 				{#if lat !== null}
 					<span class="coords">({lat}, {lng})</span>
 				{/if}
@@ -148,7 +149,7 @@
 					<img src={photoPreview} alt="スペース写真" class="photo-preview" />
 				{:else}
 					<label class="photo-upload-label" for="space-photo">
-						<div class="photo-placeholder">📷 写真を追加</div>
+						<div class="photo-placeholder"><Asset name="fuji-card" size={40} />写真を追加</div>
 					</label>
 				{/if}
 				<input id="space-photo" type="file" accept="image/*" class="hidden-file" onchange={onPhotoChange} />
@@ -201,7 +202,7 @@
 			</label>
 
 			<button type="submit" class="submit-btn" disabled={isSaving || lat === null}>
-				{isSaving ? '登録中…' : '📍 スペースを登録する'}
+				{isSaving ? '登録中…' : 'スペースを登録する'}
 			</button>
 		</form>
 	{/if}

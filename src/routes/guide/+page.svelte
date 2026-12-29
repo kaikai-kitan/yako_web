@@ -1,5 +1,6 @@
 <!-- ご利用の流れと料金（YATAKARI で屋台・場所を借りる方向け） -->
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { base } from '$app/paths';
 	import {
 		SLOT_MINUTES,
@@ -10,25 +11,25 @@
 	const baseHours = BASE_MINUTES / 60;
 
 	const steps = [
-		{ icon: '📝', name: '会員登録', desc: 'メールアドレスでアカウントを作ります' },
+		{ icon: 'label-frame', name: '会員登録', desc: 'メールアドレスでアカウントを作ります' },
 		{
-			icon: '🗺️',
+			icon: 'town',
 			name: '屋台と場所を選ぶ',
 			desc: `YATAKARI マップで屋台・場所と時間を選びます（${SLOT_MINUTES}分単位）`
 		},
 		{
-			icon: '💳',
+			icon: 'card-frame',
 			name: 'カードを登録',
 			desc: '予約時はクレジットカードの登録だけで、この時点では請求しません'
 		},
 		{
-			icon: '📷',
+			icon: 'key',
 			name: 'QRで借り出し',
 			desc: '当日、屋台または場所のQRコードを読み取ると借り出し開始です'
 		},
-		{ icon: '🏮', name: '出店', desc: '鴨川の夜に、あなたの屋台を灯します' },
+		{ icon: 'lantern', name: '出店', desc: '鴨川の夜に、あなたの屋台を灯します' },
 		{
-			icon: '🔁',
+			icon: 'cat-sleep',
 			name: 'QRで返却',
 			desc: 'もう一度QRコードを読み取って返却。利用料金はこのとき決済されます'
 		}
@@ -64,7 +65,7 @@
 			{#each steps as step, i}
 				<li class="step">
 					<span class="step-num">{String(i + 1).padStart(2, '0')}</span>
-					<span class="step-icon" aria-hidden="true">{step.icon}</span>
+					<span class="step-icon" aria-hidden="true"><Asset name={step.icon} size={44} /></span>
 					<h3 class="step-name">{step.name}</h3>
 					<p class="step-desc">{step.desc}</p>
 				</li>

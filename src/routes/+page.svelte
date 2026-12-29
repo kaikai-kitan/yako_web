@@ -1,8 +1,10 @@
 <!-- メインページ -->
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import ImageSlideshow from '$lib/components/ImageSlideshow.svelte';
 	import SplashView from '$lib/components/SplashView.svelte';
 	import Icon from '$lib/components/Icon.svelte';
+	import YataiScene from '$lib/components/YataiScene.svelte';
 	import { base } from '$app/paths';
 	import { onMount } from 'svelte';
 
@@ -218,6 +220,9 @@
 	</section>
 </main>
 
+<!-- 夜の屋台に集まってくる場面（スクロールで進む） -->
+<YataiScene />
+
 <!-- イベント出店 -->
 {#if scheduleLoaded && eventAppearances.length > 0}
 <section class="event-appearance-section">
@@ -235,18 +240,18 @@
 					<div class="event-appearance-body">
 						<p class="event-appearance-title">{ev.title || 'イベント出店'}</p>
 						<div class="schedule-row">
-							<span class="schedule-icon">📅</span>
+							<span class="schedule-icon"><Asset name="sign-eigyochu" size={22} /></span>
 							<span>{formatEventDate(ev.start, ev.end)}</span>
 						</div>
 						{#if ev.location}
 							<div class="schedule-row">
-								<span class="schedule-icon">📍</span>
+								<span class="schedule-icon"><Asset name="lantern" size={22} /></span>
 								<span>{ev.location}</span>
 							</div>
 						{/if}
 						{#if ev.description}
 							<div class="schedule-row">
-								<span class="schedule-icon">📝</span>
+								<span class="schedule-icon"><Asset name="label-frame" size={22} /></span>
 								<span class="schedule-menu">{stripHtml(ev.description)}</span>
 							</div>
 						{/if}
@@ -276,18 +281,18 @@
 					{#if i === 0}<span class="schedule-badge">NEXT</span>{/if}
 					<p class="schedule-title">{event.title}</p>
 					<div class="schedule-row">
-						<span class="schedule-icon">📅</span>
+						<span class="schedule-icon"><Asset name="sign-eigyochu" size={22} /></span>
 						<span>{formatEventDate(event.start, event.end)}</span>
 					</div>
 					{#if event.location}
 						<div class="schedule-row">
-							<span class="schedule-icon">📍</span>
+							<span class="schedule-icon"><Asset name="lantern" size={22} /></span>
 							<span>{event.location}</span>
 						</div>
 					{/if}
 					{#if event.description}
 						<div class="schedule-row">
-							<span class="schedule-icon">🍽</span>
+							<span class="schedule-icon"><Asset name="cup" size={22} /></span>
 							<span class="schedule-menu">{stripHtml(event.description)}</span>
 						</div>
 					{/if}
@@ -596,7 +601,9 @@
 	}
 	.schedule-icon {
 		flex-shrink: 0;
-		width: 20px;
+		width: 24px;
+		display: inline-flex;
+		justify-content: center;
 		text-align: center;
 	}
 	.schedule-menu {

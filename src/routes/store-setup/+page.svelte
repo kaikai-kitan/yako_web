@@ -1,5 +1,6 @@
 <!-- 公式ストア開設ページ -->
 <script>
+	import Asset from '$lib/components/Asset.svelte';
     import { onMount } from 'svelte';
     import { base } from '$app/paths';
     import { goto } from '$app/navigation';
@@ -119,25 +120,25 @@
         <div class="steps-grid">
             <div class="step">
                 <span class="step-num">01</span>
-                <span class="step-icon">📝</span>
+                <span class="step-icon"><Asset name="label-frame" size={40} /></span>
                 <h3 class="step-name">会員登録</h3>
                 <p class="step-desc">メールアドレスでアカウントを作成します</p>
             </div>
             <div class="step">
                 <span class="step-num">02</span>
-                <span class="step-icon">🏮</span>
+                <span class="step-icon"><Asset name="lantern" size={40} /></span>
                 <h3 class="step-name">店舗情報入力</h3>
                 <p class="step-desc">店舗名・カテゴリ・説明文を設定します</p>
             </div>
             <div class="step">
                 <span class="step-num">03</span>
-                <span class="step-icon">🗺️</span>
+                <span class="step-icon"><Asset name="town" size={40} /></span>
                 <h3 class="step-name">スペース予約</h3>
                 <p class="step-desc">YATAKARIマップから出店日時・場所を予約</p>
             </div>
             <div class="step">
                 <span class="step-num">04</span>
-                <span class="step-icon">🛍️</span>
+                <span class="step-icon"><Asset name="box" size={40} /></span>
                 <h3 class="step-name">ストア公開</h3>
                 <p class="step-desc">オンラインストアで商品を販売開始</p>
             </div>
@@ -238,10 +239,10 @@
                 <div class="next-steps">
                     <p class="next-title">次のステップ</p>
                     <a href="{base}/map" target="_blank" rel="noopener noreferrer" class="next-link">
-                        🗺️ YATAKARIマップでスペースを予約する →
+                        YATAKARIマップでスペースを予約する →
                     </a>
                     <a href="{base}/shop" class="next-link">
-                        🛍️ 公式オンラインストアを確認する →
+                        公式オンラインストアを確認する →
                     </a>
                 </div>
             </form>

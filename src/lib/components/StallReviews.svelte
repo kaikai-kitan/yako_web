@@ -1,4 +1,5 @@
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { supabase } from '$lib/supabase.js';
 
@@ -156,7 +157,7 @@
 							{#if review.user_profiles?.icon_path}
 								<img src={review.user_profiles.icon_path} alt="" class="reviewer-icon" />
 							{:else}
-								<div class="reviewer-icon placeholder">👤</div>
+								<div class="reviewer-icon placeholder"><Asset name="cat-sit" size={28} /></div>
 							{/if}
 							<span class="reviewer-name">
 								{review.user_profiles?.name ?? '匿名'}

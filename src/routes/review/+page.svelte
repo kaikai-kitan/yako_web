@@ -1,5 +1,6 @@
 <!-- 営業レビュー（顧客が5段階評価。匿名） -->
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 
@@ -65,7 +66,7 @@
 <div class="wrap">
 	<div class="card">
 		{#if phase === 'done'}
-			<p class="lantern">🏮</p>
+			<p class="lantern"><Asset name="lantern" size={72} /></p>
 			<h1 class="title">ありがとうございました</h1>
 			<p class="lead">レビューを受け付けました。<br />またのお越しをお待ちしています。</p>
 		{:else if phase === 'error'}

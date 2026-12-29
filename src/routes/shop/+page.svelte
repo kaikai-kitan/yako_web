@@ -1,4 +1,5 @@
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
@@ -259,7 +260,7 @@
 								{#if product.photo_url}
 									<img src={product.photo_url} alt={product.name} class="product-img" />
 								{:else}
-									<div class="product-img no-img">🛍</div>
+									<div class="product-img no-img"><Asset name="box" size={56} /></div>
 								{/if}
 								{#if isSoldOut(product)}
 									<div class="soldout-overlay">SOLD OUT</div>
@@ -329,7 +330,7 @@
 									{#if product.photo_url}
 										<img src={product.photo_url} alt={product.name} class="h-card-img" />
 									{:else}
-										<div class="h-card-img no-img">🛍</div>
+										<div class="h-card-img no-img"><Asset name="box" size={48} /></div>
 									{/if}
 									{#if isSoldOut(product)}
 										<div class="soldout-overlay">SOLD OUT</div>
@@ -359,7 +360,7 @@
 									{#if product.photo_url}
 										<img src={product.photo_url} alt={product.name} class="rank-img" />
 									{:else}
-										<div class="rank-img no-img-sm">🛍</div>
+										<div class="rank-img no-img-sm"><Asset name="box" size={28} /></div>
 									{/if}
 									{#if isSoldOut(product)}
 										<div class="soldout-overlay soldout-sm">SOLD OUT</div>
@@ -393,7 +394,7 @@
 								{#if product.photo_url}
 									<img src={product.photo_url} alt={product.name} class="product-img" />
 								{:else}
-									<div class="product-img no-img">🛍</div>
+									<div class="product-img no-img"><Asset name="box" size={56} /></div>
 								{/if}
 								{#if isSoldOut(product)}
 									<div class="soldout-overlay">SOLD OUT</div>
@@ -436,7 +437,7 @@
 
 	{#if $cartCount > 0 && !isCartOpen}
 		<button class="cart-float" onclick={() => (isCartOpen = true)}>
-			🛒 {$cartCount}点 ¥{$cartTotal.toLocaleString()}
+			{$cartCount}点 ¥{$cartTotal.toLocaleString()}
 		</button>
 	{/if}
 </div>
@@ -466,7 +467,7 @@
 							{#if product.photo_url}
 								<img src={product.photo_url} alt={product.name} class="cart-thumb" />
 							{:else}
-								<div class="cart-thumb no-img-sm">🛍</div>
+								<div class="cart-thumb no-img-sm"><Asset name="box" size={28} /></div>
 							{/if}
 							<div class="cart-item-info">
 								<span class="cart-item-name">{product.name}</span>

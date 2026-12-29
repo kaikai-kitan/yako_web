@@ -1,5 +1,6 @@
 <!-- 屋台の接続タグ（NFC書き込み用URL＆印刷用QR）を発行するページ -->
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
 	import { base } from '$app/paths';
@@ -42,7 +43,7 @@
 		<p class="muted">屋台が見つかりませんでした。</p>
 	{:else}
 		<h1 class="title">接続タグ</h1>
-		<p class="stall-name">🏮 {stallName}</p>
+		<p class="stall-name"><Asset name="lantern" size={28} /> {stallName}</p>
 
 		<div class="qr-card">
 			{#if qr}<img src={qr} alt="接続QRコード" class="qr" />{/if}

@@ -1,4 +1,5 @@
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
 	import { base } from '$app/paths';
@@ -164,7 +165,7 @@
 						{#if product.photo_url}
 							<img src={product.photo_url} alt={product.name} class="product-photo" />
 						{:else}
-							<div class="product-photo no-img">🛍</div>
+							<div class="product-photo no-img"><Asset name="box" size={96} /></div>
 						{/if}
 						{#if soldOut}
 							<div class="soldout-overlay">SOLD OUT</div>
@@ -188,7 +189,7 @@
 							{#if operatorProfile.icon}
 								<img src={operatorProfile.icon} alt={operatorProfile.name} class="operator-icon" />
 							{:else}
-								<div class="operator-icon operator-icon-placeholder">👤</div>
+								<div class="operator-icon operator-icon-placeholder"><Asset name="cat-sit" size={32} /></div>
 							{/if}
 							<div>
 								<p class="operator-name">{operatorProfile.name}</p>
@@ -248,7 +249,7 @@
 	<!-- カート浮きボタン -->
 	{#if $cartCount > 0 && !isCartOpen}
 		<button class="cart-float" onclick={() => (isCartOpen = true)}>
-			🛒 {$cartCount}点 ¥{$cartTotal.toLocaleString()}
+			{$cartCount}点 ¥{$cartTotal.toLocaleString()}
 		</button>
 	{/if}
 </div>
@@ -278,7 +279,7 @@
 							{#if p.photo_url}
 								<img src={p.photo_url} alt={p.name} class="cart-thumb" />
 							{:else}
-								<div class="cart-thumb no-img-sm">🛍</div>
+								<div class="cart-thumb no-img-sm"><Asset name="box" size={28} /></div>
 							{/if}
 							<div class="cart-item-info">
 								<span class="cart-item-name">{p.name}</span>

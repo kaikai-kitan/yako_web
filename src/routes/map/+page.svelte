@@ -1,4 +1,5 @@
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { base } from '$app/paths';
@@ -1012,7 +1013,7 @@
 
 	{#if isSuspended}
 		<div class="suspension-banner">
-			⚠️ アカウントが停止されています。新規予約・購入はご利用いただけません。詳細はお問い合わせください。
+			アカウントが停止されています。新規予約・購入はご利用いただけません。詳細はお問い合わせください。
 		</div>
 	{/if}
 
@@ -1193,7 +1194,7 @@
 							{/if}
 							<div class="space-meta">
 								<span class="meta-icon"><Icon name="yatai" size={14} /> 最大 {selectedStall.maxStalls ?? 1} 台</span>
-								<span>👥 {selectedStall.capacity ?? 10} 名まで</span>
+								<span>{selectedStall.capacity ?? 10} 名まで</span>
 							</div>
 							<p class="price">¥{(selectedStall.price ?? 0).toLocaleString()} / 3時間{#if selectedStall.extPrice > 0}<span class="price-ext">（延長 ¥{selectedStall.extPrice.toLocaleString()} / 30分）</span>{/if}</p>
 							{#if currentUser}
@@ -1223,7 +1224,7 @@
 							<div class="active-store-info">
 								<p class="owner-name">{selectedStall.owner}</p>
 								{#if selectedStall.spaceName}
-									<p class="specs">📍 {selectedStall.spaceName}</p>
+									<p class="specs">{selectedStall.spaceName}</p>
 								{/if}
 								{#if selectedStall.bio}
 									<p class="store-bio">{selectedStall.bio}</p>
@@ -1358,7 +1359,7 @@
 						</div>
 
 						<div class="auth-notice">
-							💳 予約時はクレジットカードを<strong>登録するだけ</strong>で、この時点では請求しません。<br />
+							予約時はクレジットカードを<strong>登録するだけ</strong>で、この時点では請求しません。<br />
 							当日のチェックイン時に予約時間分を<strong>仮押さえ</strong>し、<strong>返却時</strong>に延長分を含めた合計を一括で請求します。
 						</div>
 
@@ -1542,7 +1543,7 @@
 							総額 ¥{providerStats.grossRevenue.toLocaleString()} × 70% = ¥{providerStats.netRevenue.toLocaleString()}
 						</p>
 					{:else}
-						<p class="dashboard-role-label">🛒 さすらい屋台人</p>
+						<p class="dashboard-role-label"><Asset name="cat-walk-1" size={28} /> さすらい屋台人</p>
 						<div class="kpi-container">
 							<div class="kpi-card highlight">
 								<span class="kpi-label">今月の販売個数合計</span>
@@ -1609,7 +1610,7 @@
 						<span class="res-filter-label">種類</span>
 						<div class="res-filter-btns">
 							<button class="res-filter-btn" class:active={resTypeFilter === 'all'} onclick={() => (resTypeFilter = 'all')}>すべて</button>
-							<button class="res-filter-btn" class:active={resTypeFilter === 'space'} onclick={() => (resTypeFilter = 'space')}>📍 スペース</button>
+							<button class="res-filter-btn" class:active={resTypeFilter === 'space'} onclick={() => (resTypeFilter = 'space')}>スペース</button>
 							<button class="res-filter-btn" class:active={resTypeFilter === 'stall'} onclick={() => (resTypeFilter = 'stall')}>屋台</button>
 						</div>
 					</div>
@@ -1655,7 +1656,7 @@
 										onclick={() => handleReturnReservation(res.id)}
 										disabled={isReturningRes === res.id}
 									>
-										{isReturningRes === res.id ? '処理中…' : '🔄 返却する'}
+										{isReturningRes === res.id ? '処理中…' : '返却する'}
 									</button>
 								{/if}
 								{#if canCancel(res.status)}

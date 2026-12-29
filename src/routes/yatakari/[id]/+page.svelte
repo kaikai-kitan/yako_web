@@ -3,6 +3,7 @@
 </svelte:head>
 
 <script>
+	import Asset from '$lib/components/Asset.svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
@@ -59,7 +60,7 @@
 				<img src={stall.photo_path} alt={stall.stall_name} class="hero-img" />
 			</div>
 		{:else}
-			<div class="hero-img-wrap no-img">🏮</div>
+			<div class="hero-img-wrap no-img"><Asset name="stall" size={160} alt="屋台の絵" /></div>
 		{/if}
 
 		<div class="content">
@@ -86,7 +87,7 @@
 					{#if operator.icon_path}
 						<img src={operator.icon_path} alt="" class="op-icon" />
 					{:else}
-						<div class="op-icon placeholder">🏮</div>
+						<div class="op-icon placeholder"><Asset name="lantern" size={32} /></div>
 					{/if}
 					<div class="op-info">
 						<span class="op-name">{operator.business_name ?? operator.name ?? '不明'}</span>
