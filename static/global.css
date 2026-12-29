@@ -1,3 +1,10 @@
+/* ナビゲーション用の書体「シャープ旧ロゴ」(ユズノカ作、サイトで使う文字だけに絞ったもの) */
+@font-face {
+  font-family: "SharpOldLogo";
+  src: url("/fonts/sharp-old-logo-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* ===== デザイントークン =====
    微小夜行電灯：和紙・墨・提灯のあかり・鴨川の夜。
    彩度を抑え、余白と罫線と明朝で品を出す。 */
@@ -6,6 +13,7 @@
   --bottom-nav-height: calc(var(--bottom-nav-content-height) + env(safe-area-inset-bottom, 0px));
   /* 書体は2種類に統一：ボタン・項目＝ゴシック／文章＝明朝 */
   --font-gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, system-ui, sans-serif;
+  --font-nav: "SharpOldLogo", var(--font-gothic);
   --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
   /* 紙・面 */
   --paper: #f7f1e6;      /* ベース（和紙） */

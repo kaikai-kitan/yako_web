@@ -99,13 +99,14 @@
 		padding: 6px 2px;
 		text-decoration: none;
 		color: var(--ink-3);
-		font-size: 0.62rem;
-		font-weight: 500;
+		font-family: var(--font-nav);
+		font-size: 0.7rem;
+		font-weight: 400;
 		letter-spacing: 0;
 		transition: color 0.15s;
 		-webkit-tap-highlight-color: transparent;
 	}
-	.more-btn { background: none; border: none; cursor: pointer; font-family: var(--font-gothic); }
+	.more-btn { background: none; border: none; cursor: pointer; font-family: var(--font-nav); }
 	.bn-item :global(.icon) { color: currentColor; flex-shrink: 0; }
 	.bn-item svg { flex-shrink: 0; }
 	.bn-item.active { color: var(--accent); }
@@ -126,7 +127,7 @@
 		padding: 12px 14px; border-radius: 9px;
 		font-size: 0.88rem; font-weight: 500; color: var(--ink);
 		text-decoration: none; background: none; border: none; cursor: pointer;
-		font-family: var(--font-gothic); text-align: left; width: 100%;
+		font-family: var(--font-nav); text-align: left; width: 100%;
 	}
 	.more-item:hover { background: var(--surface-sunk); }
 	.more-item :global(.icon) { color: var(--ink-2); }

@@ -200,6 +200,7 @@
         margin-left: auto; min-width: 0; overflow: hidden;
     }
     .primary-nav-item {
+        font-family: var(--font-nav);
         display: flex; flex-direction: column; align-items: center; gap: 2px;
         padding: 6px 10px; text-decoration: none; color: var(--ink);
         font-size: 0.7rem; border-radius: 8px; transition: background 0.15s;
@@ -233,6 +234,7 @@
         overflow: hidden; z-index: 300;
     }
     .dropdown-item {
+        font-family: var(--font-nav) !important;
         display: block; width: 100%; padding: 11px 16px;
         font-size: 0.88rem; color: var(--ink);
         text-decoration: none; background: none; border: none;
@@ -289,6 +291,7 @@
     .drawer-list { list-style: none; margin: 0; padding: 0; }
     .drawer-list li { border-bottom: 1px solid var(--line); }
     .drawer-list a {
+        font-family: var(--font-nav);
         display: block; padding: 13px 20px;
         text-decoration: none; color: var(--ink);
         font-size: 0.93rem; transition: background 0.15s;
@@ -317,7 +320,7 @@
         display: flex; flex-direction: column; gap: 1px;
     }
     .drawer-item-name { font-size: 0.92rem; font-weight: 500; color: var(--ink); }
-    .drawer-item-desc { font-size: 0.72rem; color: var(--ink-3); }
+    .drawer-item-desc { font-family: var(--font-gothic); font-size: 0.72rem; color: var(--ink-3); }
 
 
     /* デスクトップ */
