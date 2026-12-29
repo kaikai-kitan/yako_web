@@ -200,7 +200,6 @@
         margin-left: auto; min-width: 0; overflow: hidden;
     }
     .primary-nav-item {
-        font-family: var(--font-nav);
         display: flex; flex-direction: column; align-items: center; gap: 2px;
         padding: 6px 10px; text-decoration: none; color: var(--ink);
         font-size: 0.7rem; border-radius: 8px; transition: background 0.15s;
@@ -320,6 +319,8 @@
         display: flex; flex-direction: column; gap: 1px;
     }
     .drawer-item-name { font-size: 0.92rem; font-weight: 500; color: var(--ink); }
+    /* YATAKARI はブランドの字のまま(シャープ旧ロゴを当てない) */
+    .drawer-list a.drawer-yatakari { font-family: var(--font-gothic); }
     .drawer-item-desc { font-family: var(--font-gothic); font-size: 0.72rem; color: var(--ink-3); }
 
 

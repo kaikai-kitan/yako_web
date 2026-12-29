@@ -1990,7 +1990,7 @@
 	.link-btn { display: block; text-decoration: none; text-align: center; }
 
 	.review-collect { margin-top: 8px; }
-	.review-qr-box { text-align: center; margin-top: 10px; padding: 14px; background: #fffdf7; border: 1px solid var(--line); border-radius: 12px; }
+	.review-qr-box { text-align: center; margin-top: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 	.review-qr { width: 200px; height: 200px; }
 	.review-qr-box p { font-size: 0.76rem; color: #6b5f54; line-height: 1.6; margin: 8px 0 0; }
 

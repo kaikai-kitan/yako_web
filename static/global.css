@@ -15,24 +15,31 @@
   --font-gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", YuGothic, Meiryo, system-ui, sans-serif;
   --font-nav: "SharpOldLogo", var(--font-gothic);
   --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
-  /* 紙・面 */
-  --paper: #f7f1e6;      /* ベース（和紙） */
-  --surface: #fffdf7;    /* カード面 */
-  --surface-sunk: #efe6d6;
-  /* 墨（文字） */
+  /* 大正ロマンの紙の6色（岩田さん指定のパレット） */
+  --beni: #be3427;       /* 紅 */
+  --daidai: #e47133;     /* 橙 */
+  --kinari: #f6dbb7;     /* 生成り */
+  --seiji: #405d5e;      /* 青緑 */
+  --kon: #283646;        /* 紺 */
+  --yamabuki: #ebb558;   /* 山吹 */
+  /* 紙・面（読む所は生成り） */
+  --paper: var(--kinari);
+  --surface: #fbecd8;    /* カード面（生成りを明るく） */
+  --surface-sunk: #f0cf9f;
+  /* 墨（文字）: 生成りの上で読める濃さ */
   --ink: #262019;
-  --ink-2: #5c5248;
-  --ink-3: #948979;
+  --ink-2: #5c4a3a;
+  --ink-3: #705b47;
   /* 罫線 */
-  --line: #e6dcc9;
-  --line-strong: #d8ccb5;
-  /* 柿色のあかり（アクセント。控えめに使う） */
-  --accent: #b85c2b;
-  --accent-deep: #9c4b20;
-  --accent-tint: #f0e4d4;
-  /* 夜の藍（奥行き・反転面） */
-  --night: #2b3340;
-  --night-2: #3c4658;
+  --line: #e6c497;
+  --line-strong: #d9b07c;
+  /* 紅のあかり（アクセント） */
+  --accent: var(--beni);
+  --accent-deep: #a92d21;
+  --accent-tint: #f4cfae;
+  /* 夜（奥行き・反転面） */
+  --night: var(--kon);
+  --night-2: var(--seiji);
   /* 角丸・影 */
   --r-sm: 6px;
   --r-md: 10px;

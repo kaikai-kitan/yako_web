@@ -72,7 +72,7 @@
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		height: var(--bottom-nav-height);
 		box-sizing: border-box;
-		background: #fffdf7;
+		background: var(--surface);
 		border-top: 1px solid var(--line);
 		padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 		box-shadow: 0 -2px 16px rgba(60, 45, 25, 0.06);

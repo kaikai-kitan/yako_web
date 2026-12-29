@@ -4,7 +4,8 @@
 	import ImageSlideshow from '$lib/components/ImageSlideshow.svelte';
 	import SplashView from '$lib/components/SplashView.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import YataiScene from '$lib/components/YataiScene.svelte';
+	import StallUnfold from '$lib/components/StallUnfold.svelte';
+	import RiverbankFriends from '$lib/components/RiverbankFriends.svelte';
 	import { base } from '$app/paths';
 	import { onMount } from 'svelte';
 
@@ -220,14 +221,10 @@
 	</section>
 </main>
 
-<!-- 夜の屋台に集まってくる場面（スクロールで進む） -->
-<YataiScene />
-
 <!-- イベント出店 -->
 {#if scheduleLoaded && eventAppearances.length > 0}
 <section class="event-appearance-section">
 	<div class="section-header">
-		<span class="section-sep event-sep"></span>
 		<h2 class="section-title">イベント出店</h2>
 		<p class="section-desc">特別なイベント・大規模出店の予定</p>
 	</div>
@@ -267,7 +264,7 @@
 {#if scheduleLoaded}
 <section class="schedule-section">
 	<div class="section-header">
-		<span class="section-sep"></span>
+		<StallUnfold />
 		<h2 class="section-title">出店スケジュール</h2>
 		<p class="section-desc">次の出店予定</p>
 	</div>
@@ -306,7 +303,6 @@
 <!-- ニュース（掲載・受賞） -->
 <section class="news-section">
 	<div class="section-header">
-		<span class="section-sep"></span>
 		<h2 class="section-title">ニュース</h2>
 		<p class="section-desc">メディア掲載・受賞のお知らせ</p>
 	</div>
@@ -334,10 +330,10 @@
 <!-- 活動実績 -->
 <section class="works-section">
 	<div class="section-header">
-		<span class="section-sep"></span>
 		<h2 class="section-title">活動実績</h2>
 		<p class="section-desc">京都・鴨川の夜に灯してきた屋台の記録</p>
 	</div>
+	<RiverbankFriends />
 
 	<div class="works-grid">
 		{#each company.gallery as image}
@@ -356,7 +352,12 @@
 
 <style>
 	/* ===== 活動実績（モザイクグリッド） ===== */
-	.works-section { padding: 3rem 0 4rem; }
+	.works-section { padding: 3rem 0 4rem; background: var(--seiji); }
+	.works-section .section-title,
+	.schedule-section .section-title { color: var(--kinari); }
+	.works-section .section-desc,
+	.schedule-section .section-desc,
+	.schedule-section .schedule-empty { color: var(--kinari); }
 	.works-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -481,12 +482,12 @@
 	}
 
 	/* ===== イベント出店 ===== */
+	/* 山吹の帯: 特別なイベント */
 	.event-appearance-section {
 		padding: 48px 24px 40px;
-		background: var(--surface-sunk);
+		background: var(--yamabuki);
 		text-align: center;
 	}
-	.event-sep { background: var(--accent); }
 
 	.event-appearance-list {
 		display: flex;
@@ -512,7 +513,7 @@
 	.event-badge-next {
 		position: absolute;
 		top: -11px; left: 16px;
-		background: linear-gradient(90deg, var(--accent), #f4a94a);
+		background: var(--accent);
 		color: #fff;
 		font-size: 0.65rem;
 		font-weight: 500;
@@ -541,9 +542,10 @@
 	}
 
 	/* ===== 出店スケジュール ===== */
+	/* 紺の帯: 夜の出店予定 */
 	.schedule-section {
-		padding: 48px 24px 40px;
-		background: var(--surface-sunk);
+		padding: 40px 24px 48px;
+		background: var(--kon);
 		text-align: center;
 	}
 	.schedule-empty {
@@ -613,10 +615,6 @@
 	.section-header {
 		display: flex; flex-direction: column; align-items: center;
 		gap: 8px; margin-bottom: 32px;
-	}
-	.section-sep {
-		display: block; width: 40px; height: 2px;
-		background: var(--accent); border-radius: 2px;
 	}
 	.section-title { font-size: 1.3rem; font-weight: 500; color: var(--ink); letter-spacing: 0.1em; }
 	.section-desc  { font-size: 0.85rem; color: var(--ink-2); letter-spacing: 0.03em; }
