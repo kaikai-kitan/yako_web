@@ -5,7 +5,7 @@
 	import SplashView from '$lib/components/SplashView.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import StallUnfold from '$lib/components/StallUnfold.svelte';
-	import RiverbankFriends from '$lib/components/RiverbankFriends.svelte';
+	import FollowCat from '$lib/components/FollowCat.svelte';
 	import { base } from '$app/paths';
 	import { onMount } from 'svelte';
 
@@ -20,6 +20,12 @@
 	let scheduleEvents = $state([]);
 	let eventAppearances = $state([]);
 	let scheduleLoaded = $state(false);
+	// 今まさに出店中の予定があれば、その開始時刻(屋台の動きで「出店から何時間」を数える)
+	let openedAt = $derived.by(() => {
+		const now = Date.now();
+		const ev = scheduleEvents.find((e) => e.start?.includes('T') && Date.parse(e.start) <= now && (!e.end || Date.parse(e.end) >= now));
+		return ev ? Date.parse(ev.start) : null;
+	});
 
 	const DAY_JA = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -264,7 +270,7 @@
 {#if scheduleLoaded}
 <section class="schedule-section">
 	<div class="section-header">
-		<StallUnfold hasEvents={scheduleEvents.length > 0} />
+		<StallUnfold hasEvents={scheduleEvents.length > 0} openedAt={openedAt} />
 		<h2 class="section-title">出店スケジュール</h2>
 		<p class="section-desc">次の出店予定</p>
 	</div>
@@ -333,7 +339,6 @@
 		<h2 class="section-title">活動実績</h2>
 		<p class="section-desc">京都・鴨川の夜に灯してきた屋台の記録</p>
 	</div>
-	<RiverbankFriends />
 
 	<div class="works-grid">
 		{#each company.gallery as image}
@@ -349,6 +354,9 @@
 		<a href="{base}/yatakari" class="works-cta" target="_blank" rel="noopener">マップで予約する →</a>
 	</div>
 </section>
+
+<!-- 画面の下でユーザーについてくる猫 -->
+<FollowCat />
 
 <style>
 	/* ===== 活動実績（モザイクグリッド） ===== */

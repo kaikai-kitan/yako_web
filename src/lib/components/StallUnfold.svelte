@@ -1,15 +1,33 @@
 <!--
-	出店スケジュールの見出しの横で、屋台が転がってきて開き、灯りがともる。
-	スクロールで進み、戻せば畳まれる。屋台を押すと灯りを消したりつけたりできる。
+	出店スケジュールの見出しの上の屋台。
+	1. スクロールで画面に入ると、転がってきて開き、灯りがともる(戻せば畳まれる)
+	2. 開いてからの時間を数え、2時間たつころに、オオサンショウウオ・お客さん・猫が集まってくる
+	   - 今まさに出店中の予定があれば、その予定の開始時刻からの本当の時間で数える
+	   - それ以外は見本として早回し(1秒=3分。約40秒で2時間)
+	3. 屋台を押すと灯りが消えたりつく。オオサンショウウオは口を開け、猫は伸びをする
 -->
 <script>
+	import { onDestroy } from 'svelte';
 	import { base } from '$app/paths';
 	import { viewProgress } from '$lib/actions/viewProgress.js';
 
-	// 出店予定があるときだけ「営業中」の札を立てる
-	let { hasEvents = false } = $props();
+	// hasEvents: 出店予定があるときだけ「営業中」の札を立てる
+	// openedAt: 出店中の予定の開始時刻(ミリ秒)。なければ見本の早回し
+	let { hasEvents = false, openedAt = null } = $props();
+
+	const A = (n) => `${base}/images/assets/${n}.webp`;
+	const DEMO_MIN_PER_SEC = 3;
+	// 何分たったら来るか(2時間前後に集まる)
+	const ARRIVE = { sala: 100, guest: 110, cat: 120 };
+	const WALK_MS = 4200;
+
 	let p = $state(0);
+	let still = $state(false);
 	let lit = $state(true);
+	let minutes = $state(0);
+	let startedAt = 0;
+	let timer;
+
 	const seg = (a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 	const lerp = (a, b, t) => a + (b - a) * t;
 	const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -18,11 +36,49 @@
 	let open = $derived(ease(seg(0.55, 0.82)));
 	let light = $derived(seg(0.75, 0.9));
 	let sign = $derived(ease(seg(0.85, 1)));
-	// 転がる間だけ少し揺れる
 	let wobble = $derived(roll < 1 ? Math.sin(roll * 18) * 2 * (1 - roll) : 0);
+
+	// 集まってくる者たち: away → walking → here
+	let actors = $state({ sala: 'away', guest: 'away', cat: 'away' });
+	let step = $state(0); // 歩く絵の切り替え
+	let mouth = $state(false);
+	let catStretch = $state(false);
+
+	function startClock() {
+		if (timer || still) return;
+		startedAt = performance.now();
+		timer = setInterval(() => {
+			minutes = openedAt
+				? Math.max(0, (Date.now() - openedAt) / 60000)
+				: ((performance.now() - startedAt) / 1000) * DEMO_MIN_PER_SEC;
+			for (const k of Object.keys(ARRIVE)) {
+				if (actors[k] === 'away' && minutes >= ARRIVE[k]) {
+					actors[k] = 'walking';
+					setTimeout(() => (actors[k] = 'here'), WALK_MS);
+				}
+			}
+			step = (step + 1) % 2;
+		}, 260);
+	}
+	onDestroy(() => clearInterval(timer));
+
+	function onProgress(v, s) {
+		p = v;
+		still = s;
+		if (s) {
+			actors = { sala: 'here', guest: 'here', cat: 'here' };
+			minutes = 120;
+			return;
+		}
+		if (v >= 0.98) startClock();
+	}
+
+	let clock = $derived(`${Math.floor(minutes / 60)}時間${String(Math.floor(minutes % 60)).padStart(2, '0')}分`);
+	const yawn = () => { if (!mouth) { mouth = true; setTimeout(() => (mouth = false), 900); } };
+	const poke = () => { if (!catStretch) { catStretch = true; setTimeout(() => (catStretch = false), 1200); } };
 </script>
 
-<div class="unfold" use:viewProgress={{ start: 0.95, end: 0.4, onchange: (v) => (p = v) }}>
+<div class="stage" use:viewProgress={{ start: 0.95, end: 0.4, onchange: onProgress }}>
 	<button
 		class="stall-btn"
 		onclick={() => (lit = !lit)}
@@ -31,55 +87,106 @@
 	>
 		<img
 			class="stall"
-			src="{base}/images/assets/stall.webp"
+			src={A('stall')}
 			alt=""
 			style:transform="scaleY({lerp(0.42, 1, open)})"
 			style:filter="brightness({lit ? lerp(0.62, 1, light) : 0.62}) saturate({lit ? lerp(0.6, 1, light) : 0.6})"
 		/>
 	</button>
+
 	{#if hasEvents}
-	<img
-		class="sign"
-		src="{base}/images/assets/sign-eigyochu.webp"
-		alt=""
-		style:opacity={lit && hasEvents ? sign : 0}
-		style:transform="perspective(300px) rotateY({lerp(90, 0, sign)}deg)"
-	/>
+		<img
+			class="sign"
+			src={A('sign-eigyochu')}
+			alt=""
+			style:opacity={lit ? sign : 0}
+			style:transform="perspective(300px) rotateY({lerp(90, 0, sign)}deg)"
+		/>
+	{/if}
+
+	<!-- お客さん: 右から歩いてきて、屋台の右で腰掛ける -->
+	{#if actors.guest !== 'away'}
+		<img
+			class="actor guest"
+			class:here={actors.guest === 'here'}
+			src={actors.guest === 'here' ? A('woman-sit-drink') : A('woman-walk')}
+			alt=""
+			style:transform="translateY({actors.guest === 'walking' && step ? -1.5 : 0}px)"
+		/>
+	{/if}
+
+	<!-- オオサンショウウオ: 右からゆっくり這ってくる -->
+	{#if actors.sala !== 'away'}
+		<button class="actor sala" class:here={actors.sala === 'here'} onclick={yawn} aria-label="オオサンショウウオ(押すと口を開けます)">
+			<img src={mouth ? A('sala-mouth') : A('sala-walk-2')} alt="" style:transform="rotate({actors.sala === 'walking' ? (step ? -2 : 2) : 0}deg)" />
+		</button>
+	{/if}
+
+	<!-- 猫: 左から歩いてきて、屋台の前で灯りを見上げる -->
+	{#if actors.cat !== 'away'}
+		<button class="actor cat" class:here={actors.cat === 'here'} onclick={poke} aria-label="猫(押すと伸びをします)">
+			<img
+				src={catStretch ? A('cat-stretch') : actors.cat === 'here' ? A('cat-look-up') : A(step ? 'cat-walk-2' : 'cat-walk-1')}
+				alt=""
+			/>
+		</button>
 	{/if}
 </div>
 
+{#if !still && minutes > 0}
+	<p class="clock" aria-live="off">
+		{openedAt ? '出店から' : '屋台を開いてから'}　{clock}
+	</p>
+{/if}
+
 <style>
-	.unfold {
+	/* 屋台と、集まってくる者たちの舞台。左右からの登場は舞台の端で切る */
+	.stage {
 		position: relative;
-		width: min(220px, 56vw);
-		aspect-ratio: 1 / 1;
-		margin: 0 auto 8px;
+		width: min(340px, 88vw);
+		aspect-ratio: 34 / 22;
+		margin: 0 auto 4px;
+		clip-path: inset(-200px 0 0 0);
 	}
 	.stall-btn {
 		all: unset;
 		position: absolute;
-		left: 12%;
+		left: 9%;
 		bottom: 0;
-		width: 88%;
+		width: 52%;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
 	}
-	.stall-btn:focus-visible { outline: 2px solid var(--yamabuki); outline-offset: 4px; }
-	.stall {
-		display: block;
-		width: 100%;
-		height: auto;
-		transform-origin: 50% 100%;
-		transition: filter 0.25s;
-	}
-	/* 看板は屋台の左脇の地面に立てる(屋台の幅のおよそ2割) */
-	.sign {
-		position: absolute;
-		left: 0;
-		bottom: 0;
-		width: 19%;
-		height: auto;
-		transform-origin: 50% 100%;
-		pointer-events: none;
+	.stall-btn:focus-visible,
+	button.actor:focus-visible { outline: 2px solid var(--yamabuki); outline-offset: 3px; }
+	.stall { display: block; width: 100%; height: auto; transform-origin: 50% 100%; transition: filter 0.25s; }
+	.sign { position: absolute; left: 11%; bottom: 0; width: 11%; height: auto; transform-origin: 50% 100%; pointer-events: none; }
+
+	.actor { position: absolute; bottom: 0; height: auto; }
+	button.actor { all: unset; position: absolute; bottom: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+	/* 歩いて来る間は、舞台の端から定位置まで一定の速さで動く */
+	.actor:not(.here) { animation: 4.2s linear forwards; }
+	.guest:not(.here) { animation-name: guest-in; }
+	.sala:not(.here) { animation-name: sala-in; }
+	.cat:not(.here) { animation-name: cat-in; }
+	@keyframes guest-in { from { left: 104%; } to { left: 61%; } }
+	@keyframes sala-in { from { left: 104%; } to { left: 81%; } }
+	@keyframes cat-in { from { left: -14%; } to { left: 1%; } }
+	button.actor img { display: block; width: 100%; height: auto; }
+
+	/* 大きさは屋台との比で決める(屋台の幅=舞台の52%) */
+	.guest { width: 13%; left: 104%; }
+	.guest.here { width: 15%; left: 61%; }
+	.sala { width: 17%; left: 104%; }
+	.sala.here { left: 81%; }
+	.cat { width: 11%; left: -14%; }
+	.cat.here { width: 9%; left: 1%; }
+
+	.clock {
+		margin: 0 0 4px;
+		font-size: var(--text-note, 0.8125rem);
+		color: var(--yamabuki);
+		letter-spacing: 0.06em;
+		font-variant-numeric: tabular-nums;
 	}
 </style>
