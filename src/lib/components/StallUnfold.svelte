@@ -2,8 +2,8 @@
 	出店スケジュールの見出しの上の屋台。
 	1. スクロールで画面に入ると、転がってきて開き、灯りがともる(戻せば畳まれる)
 	2. 開いたあと、ゆっくりと集まってくる(時間の表示はしない)
-	   お客さんが歩いてきて腰掛け、ときどき肩を揺らして笑う(素材が後ろ姿なので、表情ではなくしぐさで)
-	   オオサンショウウオが這ってきて、体を起こして灯りを見上げる。最後に猫が来て見上げる
+	   お客さんが歩いてきて腰掛け、ときどき笑顔になる(素材に目と口を描き足した絵に切り替え、肩も揺らす)
+	   オオサンショウウオが這ってきて、頭を持ち上げて灯りを見上げる。最後に猫が来て見上げる
 	3. 屋台を押すと灯りが消えたりつく。オオサンショウウオは口を開け、猫は伸びをする
 -->
 <script>
@@ -59,7 +59,7 @@
 			if (actors.guest === 'here' && sec >= nextLaugh) {
 				nextLaugh = sec + 6 + Math.random() * 4;
 				laughing = true;
-				setTimeout(() => (laughing = false), 1300);
+				setTimeout(() => (laughing = false), 1800);
 				if (Math.random() < 0.5) {
 					drinking = true;
 					setTimeout(() => (drinking = false), 2600);
@@ -116,7 +116,7 @@
 			class="actor guest"
 			class:here={actors.guest === 'here'}
 			class:laughing
-			src={actors.guest === 'here' ? A(drinking ? 'woman-sit-drink' : 'woman-sit') : A('woman-walk')}
+			src={actors.guest === 'here' ? A((drinking ? 'woman-sit-drink' : 'woman-sit') + (laughing ? '-smile' : '')) : A('woman-walk')}
 			alt=""
 			style:transform="translateY({actors.guest === 'walking' && step ? -1.5 : 0}px)"
 		/>
@@ -128,7 +128,7 @@
 			<img
 				src={mouth ? A('sala-mouth') : actors.sala === 'here' ? A('sala-up') : A('sala-walk-2')}
 				alt=""
-				style:transform="rotate({actors.sala === 'walking' ? (step ? -1.5 : 1.5) : 0}deg)"
+				style:transform={actors.sala === 'walking' ? `rotate(${step ? -1.5 : 1.5}deg)` : actors.sala === 'here' && !mouth ? 'scaleY(-1)' : 'none'}
 			/>
 		</button>
 	{/if}
@@ -187,7 +187,9 @@
 	.actor.guest { width: 13.2%; left: 104%; }
 	.actor.guest.here { width: 15%; left: 61%; }
 	.actor.sala { width: 17%; left: 104%; }
-	.actor.sala.here { left: 82%; width: 12.6%; } /* 体を起こした絵(素材の幅116) */
+	.actor.sala.here { left: 84%; width: 12.6%; } /* 体を起こした絵(素材の幅116)を上下に返し、頭を上に */
+	/* 着いたら頭を持ち上げて、左上の灯りを見上げる */
+	.actor.sala img { transform-origin: 50% 50%; }
 	.actor.sala.open { width: 19.2%; }
 	.actor.cat { width: 12.9%; left: -14%; }
 	.actor.cat.here { width: 9%; left: 1%; }
