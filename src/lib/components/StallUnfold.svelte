@@ -117,14 +117,14 @@
 
 	<!-- オオサンショウウオ: 右からゆっくり這ってくる -->
 	{#if actors.sala !== 'away'}
-		<button class="actor sala" class:here={actors.sala === 'here'} onclick={yawn} aria-label="オオサンショウウオ(押すと口を開けます)">
+		<button class="actor sala" class:here={actors.sala === 'here'} class:open={mouth} onclick={yawn} aria-label="オオサンショウウオ(押すと口を開けます)">
 			<img src={mouth ? A('sala-mouth') : A('sala-walk-2')} alt="" style:transform="rotate({actors.sala === 'walking' ? (step ? -2 : 2) : 0}deg)" />
 		</button>
 	{/if}
 
 	<!-- 猫: 左から歩いてきて、屋台の前で灯りを見上げる -->
 	{#if actors.cat !== 'away'}
-		<button class="actor cat" class:here={actors.cat === 'here'} onclick={poke} aria-label="猫(押すと伸びをします)">
+		<button class="actor cat" class:here={actors.cat === 'here'} class:stretch={catStretch} onclick={poke} aria-label="猫(押すと伸びをします)">
 			<img
 				src={catStretch ? A('cat-stretch') : actors.cat === 'here' ? A('cat-look-up') : A(step ? 'cat-walk-2' : 'cat-walk-1')}
 				alt=""
@@ -174,13 +174,18 @@
 	@keyframes cat-in { from { left: -14%; } to { left: 1%; } }
 	button.actor img { display: block; width: 100%; height: auto; }
 
-	/* 大きさは屋台との比で決める(屋台の幅=舞台の52%) */
-	.guest { width: 13%; left: 104%; }
-	.guest.here { width: 15%; left: 61%; }
-	.sala { width: 17%; left: 104%; }
-	.sala.here { left: 81%; }
-	.cat { width: 11%; left: -14%; }
-	.cat.here { width: 9%; left: 1%; }
+	/* 大きさは屋台との比で決める(屋台の幅=舞台の52%)。
+	   絵ごとに素材集での幅がちがうので、同じ縮尺になるよう幅を換算する
+	   (猫: 歩く184 / 見上げる128 / 伸び156、オオサンショウウオ: 156 / 口を開ける176、人: 歩く116 / 座る132)。
+	   button.actor の all:unset より強くするため .actor を重ねて書く */
+	.actor.guest { width: 13.2%; left: 104%; }
+	.actor.guest.here { width: 15%; left: 61%; }
+	.actor.sala { width: 17%; left: 104%; }
+	.actor.sala.here { left: 81%; }
+	.actor.sala.open { width: 19.2%; }
+	.actor.cat { width: 12.9%; left: -14%; }
+	.actor.cat.here { width: 9%; left: 1%; }
+	.actor.cat.stretch { width: 11%; }
 
 	.clock {
 		margin: 0 0 4px;
