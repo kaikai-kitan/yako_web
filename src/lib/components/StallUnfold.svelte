@@ -126,9 +126,9 @@
 	{#if actors.sala !== 'away'}
 		<button class="actor sala" class:here={actors.sala === 'here'} class:open={mouth} onclick={yawn} aria-label="オオサンショウウオ(押すと口を開けます)">
 			<img
-				src={mouth ? A('sala-mouth') : actors.sala === 'here' ? A('sala-up') : A('sala-walk-2')}
+				src={mouth ? A('sala-mouth') : A('sala-walk-2')}
 				alt=""
-				style:transform={actors.sala === 'walking' ? `rotate(${step ? -1.5 : 1.5}deg)` : actors.sala === 'here' && !mouth ? 'scaleY(-1)' : 'none'}
+				style:transform="rotate({actors.sala === 'walking' ? (step ? -1.5 : 1.5) : actors.sala === 'here' && !mouth ? 24 : 0}deg)"
 			/>
 		</button>
 	{/if}
@@ -176,7 +176,7 @@
 	.sala:not(.here) { animation-name: sala-in; animation-duration: 9s; }
 	.cat:not(.here) { animation-name: cat-in; animation-duration: 6s; }
 	@keyframes guest-in { from { left: 104%; } to { left: 61%; } }
-	@keyframes sala-in { from { left: 104%; } to { left: 82%; } }
+	@keyframes sala-in { from { left: 104%; } to { left: 76%; } }
 	@keyframes cat-in { from { left: -14%; } to { left: 1%; } }
 	button.actor img { display: block; width: 100%; height: auto; }
 
@@ -187,9 +187,10 @@
 	.actor.guest { width: 13.2%; left: 104%; }
 	.actor.guest.here { width: 15%; left: 61%; }
 	.actor.sala { width: 17%; left: 104%; }
-	.actor.sala.here { left: 84%; width: 12.6%; } /* 体を起こした絵(素材の幅116)を上下に返し、頭を上に */
+	.actor.sala.here { left: 76%; bottom: -1.5%; }
 	/* 着いたら頭を持ち上げて、左上の灯りを見上げる */
-	.actor.sala img { transform-origin: 50% 50%; }
+	/* 着いたら、しっぽの先(右下)を地面につけたまま、ゆっくり時計回りに傾けて頭を灯りの方へ上げる */
+	.actor.sala img { transform-origin: 82% 98%; transition: transform 2.6s ease-in-out; }
 	.actor.sala.open { width: 19.2%; }
 	.actor.cat { width: 12.9%; left: -14%; }
 	.actor.cat.here { width: 9%; left: 1%; }
